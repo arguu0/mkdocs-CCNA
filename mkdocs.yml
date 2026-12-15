@@ -1,0 +1,56 @@
+
+site_name: CCNA Study Hub
+site_description: Networking notes and study resources
+site_author: Arguu
+
+repo_url: https://github.com/arguu0
+repo_name: arguu0
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.instant
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+  palette:
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Networking Fundamentals:
+      - Introduction to Networking: fundamentals/Introduction to Networking.md
+      - Network Topologies: fundamentals/Network Topologies.md
+      - Network Devices: fundamentals/Network Devices.md
+      - Network Transmission Media: fundamentals/Network Transmission Media.md
+      - Network Models and Protocols: fundamentals/Network Models and Protocols.md
+      - Ethernet: fundamentals/Ethernet.md
+      - Network Performance and Transmission: fundamentals/Network Performance and Transmission.md
+      - OSI Model: fundamentals/OSI Model.md
+      - TCP/IP Model: fundamentals/TCP IP Model.md
+      - IPv4 Addressing: fundamentals/IPv4 Addressing.md
