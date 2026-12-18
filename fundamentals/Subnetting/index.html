@@ -878,6 +878,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#wildcard-mask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wildcard Mask
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1064,6 +1075,17 @@
     <span class="md-ellipsis">
       
         Important Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wildcard-mask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wildcard Mask
       
     </span>
   </a>
@@ -1269,6 +1291,57 @@
 <li>Last usable: <code>172.16.63.254</code></li>
 <li>Broadcast: <code>172.16.63.255</code></li>
 </ul>
+<h3 id="wildcard-mask">Wildcard Mask<a class="headerlink" href="#wildcard-mask" title="Permanent link">&para;</a></h3>
+<ul>
+<li>/32</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">subnet mask</th>
+<th style="text-align: center;">wildcard mask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">255.255.255.0</td>
+<td style="text-align: center;">0.0.0.255</td>
+</tr>
+<tr>
+<td style="text-align: center;">1111 1111 . 1111 11111 . 1111 1111 . 0000 0000</td>
+<td style="text-align: center;">0000 0000 . 0000 0000 . 0000 0000 . 1111 1111</td>
+</tr>
+</tbody>
+</table>
+<p>We can easily find the range of a subnet from a wildcard mask:</p>
+<p><code>198.51.147.192</code> <code>/19</code></p>
+<ul>
+<li>subnet mask: <code>255.255.224.0</code></li>
+<li>wildcard mask: <code>0.0.31.255</code></li>
+<li>total number of network: 8 </li>
+<li>hosts per subnet: 2^13 = 8192</li>
+<li>usable per subnet: 8192 - 2 = 8190</li>
+<li>block size: 256 - 224 = 32</li>
+</ul>
+<p><strong>To find the 1st network range:</strong></p>
+<p>Subnet mask of <code>255.255.x.x</code> means that the first two octets will be unchanged. Therefore, the network will start with <code>198.51.0.0</code>. </p>
+<p>We got to add <code>198.51.0.0 + 0.0.31.255</code>. This result in <code>198.51.31.255</code> which is a broadcast address of the first network in this subnet. </p>
+<p>Result (<strong>First Network</strong>): </p>
+<ul>
+<li>Network: <code>198.51.0.0</code></li>
+<li>Usable Range: <code>198.51.0.1 - 198.51.31.254</code></li>
+<li>Broadcast Address: <code>198.51.31.255</code></li>
+</ul>
+<p><strong>Finding the given <code>198.51.147.192</code> <code>/19</code> network portion:</strong></p>
+<p>Here is a quick way to find that -</p>
+<ol>
+<li>get the third octet (147) </li>
+<li>Divide the value with block size: 147/32 = 4.59</li>
+<li>Round down the number if the result is decimal. (4)</li>
+<li>Multiply the value with block size = 4 * 32 = 128</li>
+<li>The network of this IP <code>198.51.147.192</code> starts at <code>198.51.128.0</code></li>
+<li>Ends with <code>198.51.128.0 + 198.51.31.255</code> = <code>198.51.159.255</code></li>
+</ol>
 
 
 
