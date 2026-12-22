@@ -55,3 +55,6 @@ nav:
       - TCP/IP Model: fundamentals/TCP IP Model.md
       - IPv4 Addressing: fundamentals/IPv4 Addressing.md
       - Subnetting: fundamentals/Subnetting.md
+  
+  - Switching:
+      - Switching Basic: Switching/Switching Basic.md
